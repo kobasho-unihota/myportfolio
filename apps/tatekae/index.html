@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>立て替え入力</title>
 
-<meta name="theme-color" content="#f6f4ef">
+<meta name="theme-color" content="#eef3f0">
 
-<!-- iPhone ホーム画面用 -->
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=5">
 <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167.png?v=5">
 <link rel="apple-touch-icon" sizes="152x152" href="./apple-touch-icon-152.png?v=5">
@@ -18,382 +17,670 @@
 
 <style>
 :root{
-  --bg:#f6f4ef;
-  --card:#ffffffee;
-  --text:#2b2b2b;
-  --muted:#6b6b6b;
-  --line:#e7e1d8;
-  --accent:#3b7c6a;
-  --good:#2f855a;
-  --bad:#c53030;
-  --radius:18px;
-  --pad:18px;
+  --bg:#eef3f0;
+  --paper:#fffdf8;
+  --surface:#ffffff;
+  --text:#202624;
+  --muted:#66736f;
+  --soft:#f7faf8;
+  --line:#d8e2dc;
+  --accent:#237a63;
+  --accent-dark:#155a48;
+  --accent-soft:#dff0ea;
+  --warn:#b45309;
+  --good:#16704b;
+  --bad:#b42318;
+  --bad-soft:#fff1ee;
+  --shadow:0 18px 50px rgba(29,47,41,.12);
 }
-*{box-sizing:border-box;}
-
+*{ box-sizing:border-box; }
+html{ min-height:100%; background:var(--bg); }
 body{
+  min-height:100%;
   margin:0;
   font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
-  background:var(--bg);
   color:var(--text);
+  background:
+    linear-gradient(180deg, rgba(35,122,99,.13), rgba(238,243,240,0) 260px),
+    var(--bg);
 }
-
-.wrap{
-  max-width:520px;
-  margin:auto;
-  padding:20px 16px 40px;
+button,input{ font:inherit; }
+button{ cursor:pointer; }
+button:disabled{ cursor:not-allowed; }
+.app{
+  width:min(100%, 640px);
+  min-height:100svh;
+  margin:0 auto;
+  padding:18px 14px calc(28px + env(safe-area-inset-bottom));
 }
-
-h1{
-  margin:0 0 6px;
-  font-size:20px;
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:14px;
+  padding:6px 2px 16px;
+}
+.eyebrow{
+  margin:0 0 5px;
+  color:var(--accent-dark);
+  font-size:12px;
   font-weight:800;
 }
-p{
-  margin:0 0 16px;
-  font-size:13px;
-  color:var(--muted);
+h1{
+  margin:0;
+  font-size:28px;
+  line-height:1.15;
+  letter-spacing:0;
 }
-
-.card{
-  background:var(--card);
+.dateBadge{
+  flex:0 0 auto;
+  min-width:88px;
+  padding:10px 12px;
+  border:1px solid rgba(35,122,99,.18);
+  border-radius:8px;
+  background:rgba(255,255,255,.72);
+  text-align:center;
+}
+.dateBadge span{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+}
+.dateBadge strong{
+  display:block;
+  margin-top:2px;
+  font-size:14px;
+}
+.statusRow{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-bottom:12px;
+}
+.miniPanel{
+  min-height:64px;
+  border:1px solid rgba(35,122,99,.14);
+  border-radius:8px;
+  background:rgba(255,255,255,.68);
+  padding:11px 12px;
+}
+.miniPanel .label{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  font-weight:800;
+}
+.miniPanel .value{
+  display:block;
+  margin-top:5px;
+  color:var(--text);
+  font-size:14px;
+  font-weight:900;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.panel{
   border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:var(--pad);
+  border-radius:8px;
+  background:var(--paper);
+  box-shadow:var(--shadow);
+  overflow:hidden;
 }
-
-label{
-  font-size:12px;
+.panelHead{
+  padding:16px 16px 0;
+}
+.panelTitle{
+  margin:0;
+  font-size:16px;
+  font-weight:900;
+}
+.panelCopy{
+  margin:5px 0 0;
   color:var(--muted);
+  font-size:12px;
+  line-height:1.55;
+}
+.form{
+  padding:16px;
+}
+.fieldGroup{
+  display:grid;
+  gap:12px;
+}
+.field{
   display:flex;
   flex-direction:column;
-  gap:6px;
-  margin-bottom:12px;
-  min-width:0;
+  gap:7px;
 }
-
-/* iPhone入力ズレ対策 */
+.fieldSplit{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,.86fr);
+  gap:12px;
+}
+.fieldLabel{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px;
+  color:var(--text);
+  font-size:13px;
+  font-weight:900;
+}
+.hint{
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+}
+.inputWrap{
+  position:relative;
+}
+.inputPrefix{
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--muted);
+  font-size:18px;
+  font-weight:900;
+  pointer-events:none;
+}
 input{
   -webkit-appearance:none;
   appearance:none;
-  display:block;
   width:100%;
-  min-width:0;
-  min-height:48px;
-  border-radius:14px;
+  min-height:56px;
   border:1px solid var(--line);
-  padding:10px 12px;
-  font-size:16px;
+  border-radius:8px;
   background:#fff;
   color:var(--text);
-}
-input:focus{
+  padding:14px;
+  font-size:16px;
+  font-weight:700;
   outline:none;
+  box-shadow:0 1px 0 rgba(32,38,36,.03);
+}
+input.amountInput{
+  padding-left:34px;
+  font-size:24px;
+  font-weight:950;
+}
+input::placeholder{ color:#a0aaa6; }
+input:focus{
   border-color:var(--accent);
+  box-shadow:0 0 0 4px rgba(35,122,99,.15);
 }
-input[type="date"]{
-  -webkit-appearance:none;
-  appearance:none;
-  display:block;
-  width:100%;
+input[aria-invalid="true"]{
+  border-color:var(--bad);
+  background:var(--bad-soft);
 }
-
-/* grid */
-.grid{
+.fieldError{
+  min-height:16px;
+  color:var(--bad);
+  font-size:12px;
+  font-weight:800;
+}
+.quickAmounts{
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:12px;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:8px;
 }
-@media(max-width:420px){
-  .grid{ grid-template-columns:minmax(0,1fr); }
+.quickBtn,.ghostBtn,.dangerBtn{
+  min-height:42px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#fff;
+  color:var(--text);
+  font-size:13px;
+  font-weight:900;
 }
-
-/* 送信ボタン（主役） */
-.btn-primary{
+.quickBtn:active,.ghostBtn:active,.dangerBtn:active,.submitBtn:active{
+  transform:translateY(1px);
+}
+.submitArea{
+  position:sticky;
+  bottom:0;
+  z-index:5;
+  margin:16px -16px -16px;
+  padding:12px 16px calc(14px + env(safe-area-inset-bottom));
+  border-top:1px solid rgba(216,226,220,.78);
+  background:rgba(255,253,248,.92);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.submitBtn{
   width:100%;
-  min-height:54px;
+  min-height:58px;
   border:none;
-  border-radius:16px;
+  border-radius:8px;
   background:var(--accent);
   color:#fff;
-  font-size:16px;
-  font-weight:800;
-  margin-top:8px;
   display:flex;
-  align-items:center;
   justify-content:center;
+  align-items:center;
   gap:10px;
+  font-size:17px;
+  font-weight:950;
+  box-shadow:0 12px 26px rgba(35,122,99,.22);
 }
-.btn-primary:disabled{
-  opacity:.6;
+.submitBtn:disabled{
+  opacity:.64;
+  box-shadow:none;
 }
-
-/* ボタン内スピナー */
-.btn-spin{
+.btnSpin,.overlaySpin{
+  border-radius:999px;
+  animation:spin .8s linear infinite;
+}
+.btnSpin{
+  display:none;
   width:18px;
   height:18px;
-  border-radius:999px;
-  border:2px solid rgba(255,255,255,.45);
-  border-top-color: rgba(255,255,255,.95);
-  animation: r .8s linear infinite;
-  display:none;
+  border:2px solid rgba(255,255,255,.44);
+  border-top-color:#fff;
 }
-@keyframes r{ to { transform: rotate(360deg); } }
-
-/* トースト */
+@keyframes spin{ to{ transform:rotate(360deg); } }
 .toast{
   display:none;
-  margin-bottom:12px;
+  margin:0 0 12px;
   padding:12px 14px;
-  border-radius:14px;
+  border:1px solid transparent;
+  border-radius:8px;
   font-size:13px;
+  font-weight:850;
+  line-height:1.45;
 }
-.toast.ok{ background:#edf7f2; color:var(--good); }
-.toast.ng{ background:#fdecec; color:var(--bad); }
-.toast.show{ display:block; }
-
-/* 履歴 */
-.history{
-  margin-top:16px;
-  border-top:1px solid var(--line);
-  padding-top:12px;
+.toast.ok{
+  display:block;
+  border-color:#bfe4d4;
+  background:#ecf8f2;
+  color:var(--good);
 }
-.historyTitle{
-  font-size:12px;
-  color:var(--muted);
-  margin-bottom:6px;
+.toast.ng{
+  display:block;
+  border-color:#ffd1c7;
+  background:var(--bad-soft);
+  color:var(--bad);
+}
+.section{
+  margin-top:14px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:rgba(255,255,255,.82);
+  overflow:hidden;
+}
+.sectionHead{
   display:flex;
   justify-content:space-between;
   align-items:center;
+  gap:10px;
+  padding:13px 14px;
+  border-bottom:1px solid var(--line);
 }
-
-/* 消すボタン（サブ） */
-.clearBtn{
-  border:1px solid var(--line);
-  background:#fff;
+.sectionTitle{
+  margin:0;
+  font-size:14px;
+  font-weight:950;
+}
+.sectionSub{
+  margin:2px 0 0;
   color:var(--muted);
-  min-height:32px;
-  padding:0 10px;
-  border-radius:12px;
-  font-size:12px;
+  font-size:11px;
   font-weight:700;
 }
-
-.item{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  font-size:13px;
-  padding:8px 0;
+.historyList{
+  padding:4px 14px 10px;
 }
-.item .left{
+.historyItem{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:10px;
+  align-items:center;
+  padding:11px 0;
+  border-bottom:1px solid #edf1ee;
+}
+.historyItem:last-child{ border-bottom:none; }
+.historyMain{
   min-width:0;
+}
+.historyDesc{
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
+  font-size:14px;
+  font-weight:900;
 }
-.item .status{
+.historyMeta{
+  margin-top:3px;
   color:var(--muted);
+  font-size:12px;
+  font-weight:700;
+}
+.statusPill{
+  border-radius:999px;
+  padding:6px 9px;
+  font-size:11px;
+  font-weight:950;
   white-space:nowrap;
 }
-
-/* 送信中オーバーレイ */
+.statusPill.ok{
+  background:#e7f6ef;
+  color:var(--good);
+}
+.statusPill.ng{
+  background:var(--bad-soft);
+  color:var(--bad);
+}
+.empty{
+  padding:18px 0 16px;
+  color:var(--muted);
+  text-align:center;
+  font-size:13px;
+  font-weight:750;
+}
+.settingsBody{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+}
+.settingsText{
+  min-width:0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.45;
+}
+.dangerBtn{
+  color:var(--bad);
+}
+fieldset{
+  min-width:0;
+  margin:0;
+  padding:0;
+  border:0;
+}
+fieldset:disabled{
+  opacity:.72;
+}
 .overlay{
   position:fixed;
   inset:0;
+  z-index:50;
   display:none;
   align-items:center;
   justify-content:center;
   padding:20px;
-  background: rgba(246,244,239,.62);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  z-index:9999;
+  background:rgba(238,243,240,.68);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
 }
 .overlay.show{ display:flex; }
 .overlayCard{
   width:min(360px, 92vw);
-  background: rgba(255,255,255,.92);
-  border:1px solid var(--line);
-  border-radius:18px;
-  box-shadow: 0 20px 70px rgba(35,32,26,.18);
-  padding:16px 16px 14px;
   display:flex;
-  align-items:center;
   gap:12px;
+  align-items:center;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:rgba(255,255,255,.96);
+  box-shadow:var(--shadow);
+  padding:16px;
 }
 .overlaySpin{
-  width:22px;
-  height:22px;
-  border-radius:999px;
-  border:2px solid rgba(59,124,106,.22);
-  border-top-color: var(--accent);
-  animation: r .8s linear infinite;
+  width:24px;
+  height:24px;
+  border:3px solid rgba(35,122,99,.18);
+  border-top-color:var(--accent);
 }
-.overlayText{
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-  min-width:0;
-}
-.overlayText .h{
+.overlayTitle{
   font-size:14px;
-  font-weight:800;
+  font-weight:950;
 }
-.overlayText .b{
+.overlayBody{
+  margin-top:3px;
+  color:var(--muted);
   font-size:12px;
-  color: var(--muted);
 }
-
-/* ====== 追加：合言葉設定（改善案1）ここだけ ====== */
 .passDlg{
-  border:none;
-  border-radius:18px;
-  width:min(520px, calc(100% - 32px));
+  width:min(520px, calc(100% - 28px));
+  border:0;
+  border-radius:8px;
   padding:0;
-  background: rgba(255,255,255,.96);
-  color: var(--text);
-  box-shadow: 0 25px 80px rgba(35, 32, 26, .22);
+  background:#fff;
+  color:var(--text);
+  box-shadow:0 24px 70px rgba(29,47,41,.24);
 }
 .passDlg::backdrop{
-  background: rgba(246,244,239,.70);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background:rgba(238,243,240,.72);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
 }
-.passDlgHead{
-  padding:16px 16px 14px;
-  border-bottom:1px solid var(--line);
+.passDlg.fallback{
+  position:fixed;
+  left:50%;
+  top:50%;
+  z-index:80;
+  transform:translate(-50%, -50%);
+}
+.dialogHead{
   display:flex;
   justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-.passDlgTitle{
-  font-weight:800;
-  font-size:14px;
-}
-.passDlgSub{
-  font-size:12px;
-  color: var(--muted);
-  margin-top:4px;
-}
-.passDlgBody{
-  padding:14px 16px 16px;
-  display:flex;
-  flex-direction:column;
+  align-items:flex-start;
   gap:12px;
+  padding:16px;
+  border-bottom:1px solid var(--line);
 }
-.passDlgBtnRow{
-  display:flex;
-  gap:10px;
-}
-.passDlgBtn{
-  width:100%;
-  min-height:52px;
-  border:none;
-  border-radius:16px;
-  background: var(--accent);
-  color:#fff;
+.dialogTitle{
+  margin:0;
   font-size:16px;
-  font-weight:800;
+  font-weight:950;
 }
-.passDlgGhost{
-  border:1px solid var(--line);
-  background:#fff;
-  color: var(--muted);
-  min-height:40px;
-  padding:0 12px;
-  border-radius:12px;
+.dialogSub{
+  margin:4px 0 0;
+  color:var(--muted);
   font-size:12px;
-  font-weight:700;
-}
-.passHint{
-  font-size:12px;
-  color: var(--muted);
   line-height:1.45;
 }
-/* ====== 追加ここまで ====== */
+.dialogBody{
+  padding:16px;
+}
+.dialogActions{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin-top:12px;
+}
+.saveBtn{
+  min-height:52px;
+  border:0;
+  border-radius:8px;
+  background:var(--accent);
+  color:#fff;
+  font-size:16px;
+  font-weight:950;
+}
+.smallBtn{
+  min-height:38px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#fff;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:900;
+}
+.srOnly{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+@media (max-width:460px){
+  .app{ padding-inline:12px; }
+  h1{ font-size:25px; }
+  .statusRow{ grid-template-columns:1fr; }
+  .fieldSplit{ grid-template-columns:1fr; }
+  .topbar{ align-items:stretch; }
+  .dateBadge{ min-width:82px; }
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto !important;
+    animation-duration:.01ms !important;
+    transition-duration:.01ms !important;
+  }
+}
 </style>
 </head>
 
 <body>
-<!-- 送信中オーバーレイ -->
 <div id="overlay" class="overlay" aria-hidden="true">
   <div class="overlayCard" role="status" aria-live="polite">
     <div class="overlaySpin" aria-hidden="true"></div>
-    <div class="overlayText">
-      <div class="h">送信中…</div>
-      <div class="b">少しだけ待ってね</div>
-    </div>
-  </div>
-</div>
-
-<div class="wrap">
-  <h1>立て替え入力</h1>
-  <p>使った分だけ入力して送信してください。</p>
-
-  <div id="toast" class="toast"></div>
-
-  <div class="card">
-    <form id="form">
-      <div class="grid">
-        <label>
-          日付
-          <input id="date" type="date" required>
-        </label>
-        <label>
-          金額（円）
-          <input id="amount" type="number" min="1" step="1" placeholder="850" required>
-        </label>
-      </div>
-
-      <label>
-        内容
-        <input id="desc" type="text" placeholder="ランチ" required>
-      </label>
-
-      <button id="submit" type="submit" class="btn-primary">
-        <span id="btnText">送信</span>
-        <span id="btnSpin" class="btn-spin" aria-hidden="true"></span>
-      </button>
-    </form>
-
-    <div class="history">
-      <div class="historyTitle">
-        <span>このiPhoneの送信履歴</span>
-        <button type="button" class="clearBtn" id="clear">消す</button>
-      </div>
-      <div id="list"></div>
-    </div>
-  </div>
-</div>
-
-<!-- ====== 追加：合言葉設定ダイアログ（改善案1） ====== -->
-<dialog id="passDlg" class="passDlg">
-  <div class="passDlgHead">
     <div>
-      <div class="passDlgTitle">合言葉の設定</div>
-      <div class="passDlgSub">最初に1回だけでOK</div>
+      <div class="overlayTitle">送信中です</div>
+      <div class="overlayBody">画面を閉じずに少しだけ待ってください。</div>
     </div>
-    <button id="passDlgClose" type="button" class="passDlgGhost">閉じる</button>
   </div>
+</div>
 
-  <div class="passDlgBody">
-    <label>
-      合言葉
-      <input id="passInput" type="password" inputmode="text" placeholder="合言葉を入力">
-    </label>
+<main class="app">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">TATEKAE</p>
+      <h1>今日の立て替え</h1>
+    </div>
+    <div class="dateBadge" aria-label="今日の日付">
+      <span>今日</span>
+      <strong id="todayLabel">--/--</strong>
+    </div>
+  </header>
 
-    <div class="passDlgBtnRow">
-      <button id="passSave" type="button" class="passDlgBtn">保存する</button>
+  <section class="statusRow" aria-label="入力状態">
+    <div class="miniPanel">
+      <span class="label">合言葉</span>
+      <span class="value" id="passState">未設定</span>
+    </div>
+    <div class="miniPanel">
+      <span class="label">最近の送信</span>
+      <span class="value" id="lastState">まだありません</span>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <section class="panel" aria-labelledby="formTitle">
+    <div class="panelHead">
+      <h2 id="formTitle" class="panelTitle">入力して送信</h2>
+      <p class="panelCopy">金額と内容だけ先に入れればOK。日付は今日が自動で入ります。</p>
     </div>
 
-    <div class="passHint">
-      ※ このiPhoneだけに保存されます。
+    <form id="form" class="form" novalidate>
+      <fieldset id="formFields">
+        <div class="fieldGroup">
+          <div class="field">
+            <label class="fieldLabel" for="amount">
+              <span>金額</span>
+              <span class="hint">1円以上</span>
+            </label>
+            <div class="inputWrap">
+              <span class="inputPrefix" aria-hidden="true">¥</span>
+              <input id="amount" class="amountInput" type="number" min="1" step="1" inputmode="numeric" placeholder="850" autocomplete="off" required aria-describedby="amountError">
+            </div>
+            <div id="amountError" class="fieldError" aria-live="polite"></div>
+          </div>
+
+          <div class="quickAmounts" aria-label="金額のショートカット">
+            <button class="quickBtn" type="button" data-amount="500">+500</button>
+            <button class="quickBtn" type="button" data-amount="1000">+1,000</button>
+            <button class="quickBtn" type="button" data-amount="2000">+2,000</button>
+          </div>
+
+          <div class="field">
+            <label class="fieldLabel" for="desc">
+              <span>内容</span>
+              <span class="hint">例: ランチ</span>
+            </label>
+            <input id="desc" type="text" placeholder="ランチ" autocomplete="off" required aria-describedby="descError">
+            <div id="descError" class="fieldError" aria-live="polite"></div>
+          </div>
+
+          <div class="fieldSplit">
+            <div class="field">
+              <label class="fieldLabel" for="date">
+                <span>日付</span>
+              </label>
+              <input id="date" type="date" required aria-describedby="dateError">
+              <div id="dateError" class="fieldError" aria-live="polite"></div>
+            </div>
+
+            <div class="field">
+              <span class="fieldLabel">設定</span>
+              <button id="openPass" type="button" class="ghostBtn">合言葉を変更</button>
+              <div class="fieldError" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="submitArea">
+        <button id="submit" type="submit" class="submitBtn">
+          <span id="btnText">送信する</span>
+          <span id="btnSpin" class="btnSpin" aria-hidden="true"></span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="section" aria-labelledby="historyTitle">
+    <div class="sectionHead">
+      <div>
+        <h2 id="historyTitle" class="sectionTitle">この端末の履歴</h2>
+        <p class="sectionSub">直近10件だけ保存します</p>
+      </div>
+      <button id="clear" type="button" class="dangerBtn">履歴を消す</button>
+    </div>
+    <div id="list" class="historyList"></div>
+  </section>
+
+  <section class="section" aria-labelledby="settingsTitle">
+    <div class="sectionHead">
+      <div>
+        <h2 id="settingsTitle" class="sectionTitle">合言葉</h2>
+        <p class="sectionSub">この端末だけに保存されます</p>
+      </div>
+    </div>
+    <div class="settingsBody">
+      <div class="settingsText" id="passHelp">未設定の場合は送信前に設定画面が開きます。</div>
+      <button id="openPassBottom" type="button" class="ghostBtn">設定する</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="passDlg" class="passDlg" aria-labelledby="passTitle" hidden>
+  <div class="dialogHead">
+    <div>
+      <h2 id="passTitle" class="dialogTitle">合言葉の設定</h2>
+      <p class="dialogSub">最初に1回だけ保存します。変更したいときはいつでも開けます。</p>
+    </div>
+    <button id="passDlgClose" type="button" class="smallBtn">閉じる</button>
+  </div>
+  <div class="dialogBody">
+    <label class="field" for="passInput">
+      <span class="fieldLabel">合言葉</span>
+      <input id="passInput" type="password" inputmode="text" placeholder="合言葉を入力" autocomplete="current-password" aria-describedby="passError">
+    </label>
+    <div id="passError" class="fieldError" aria-live="polite"></div>
+    <div class="dialogActions">
+      <button id="passSave" type="button" class="saveBtn">保存する</button>
     </div>
   </div>
 </dialog>
-<!-- ====== 追加ここまで ====== -->
 
 <script>
 const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbxJkPn6ubLm5b87TEHZWB3BuM8ndTia1s8X5y91CwWlbQ8M85nrAjQdbfUrREs175rS/exec";
@@ -406,74 +693,88 @@ const list = $("list");
 const overlay = $("overlay");
 const btnText = $("btnText");
 const btnSpin = $("btnSpin");
-
-/* ====== 追加：合言葉設定（改善案1）ここだけ ====== */
 const passDlg = $("passDlg");
 const passInput = $("passInput");
 const passSave = $("passSave");
 const passDlgClose = $("passDlgClose");
+const errors = {
+  amount: $("amountError"),
+  desc: $("descError"),
+  date: $("dateError"),
+  pass: $("passError"),
+};
 
 function getPasscode(){
   return (localStorage.getItem(LS_PASS) || "").trim();
 }
+
+function updatePassState(){
+  const ready = Boolean(getPasscode());
+  $("passState").textContent = ready ? "設定済み" : "未設定";
+  $("passHelp").textContent = ready ? "合言葉はこの端末に保存されています。" : "未設定の場合は送信前に設定画面が開きます。";
+  $("openPassBottom").textContent = ready ? "変更する" : "設定する";
+}
+
 function openPassDialog(){
+  errors.pass.textContent = "";
+  passInput.setAttribute("aria-invalid", "false");
   passInput.value = getPasscode();
-  if (typeof passDlg.showModal === "function") passDlg.showModal();
-}
-function closePassDialog(){
-  try { passDlg.close(); } catch (_) {}
-}
-passDlgClose.onclick = () => closePassDialog();
-passSave.onclick = () => {
-  const v = (passInput.value || "").trim();
-  if (!v){
-    showToast("ng","合言葉を入力してください");
-    return;
+  passDlg.hidden = false;
+  if (typeof passDlg.showModal === "function"){
+    if (!passDlg.open) passDlg.showModal();
+  } else {
+    passDlg.classList.add("fallback");
   }
-  localStorage.setItem(LS_PASS, v);
-  showToast("ok","保存しました");
-  closePassDialog();
-  setTimeout(hideToast, 1200);
-};
-/* ====== 追加ここまで ====== */
+  setTimeout(() => passInput.focus(), 50);
+}
+
+function closePassDialog(){
+  if (typeof passDlg.close === "function"){
+    try { passDlg.close(); } catch (_) {}
+  } else {
+    passDlg.classList.remove("fallback");
+  }
+  passDlg.hidden = true;
+}
 
 function showToast(type,msg){
-  toast.className = "toast show " + type;
+  toast.className = "toast " + type;
   toast.textContent = msg;
 }
-function hideToast(){ toast.className="toast"; }
+
+function hideToast(){
+  toast.className = "toast";
+  toast.textContent = "";
+}
 
 function setLoading(on){
   $("submit").disabled = on;
+  $("formFields").disabled = on;
   overlay.className = on ? "overlay show" : "overlay";
+  overlay.setAttribute("aria-hidden", on ? "false" : "true");
   btnSpin.style.display = on ? "inline-block" : "none";
-  btnText.textContent = on ? "送信中…" : "送信";
+  btnText.textContent = on ? "送信中..." : "送信する";
 }
 
 function today(){
-  const d=new Date();
+  const d = new Date();
   return d.toISOString().slice(0,10);
+}
+
+function formatTodayLabel(){
+  const d = new Date();
+  $("todayLabel").textContent = `${d.getMonth() + 1}/${d.getDate()}`;
 }
 
 function loadHistory(){
   try{ return JSON.parse(localStorage.getItem(LS_HISTORY)||"[]"); }
   catch{ return []; }
 }
+
 function saveHistory(a){
   localStorage.setItem(LS_HISTORY, JSON.stringify(a.slice(0,10)));
 }
-function renderHistory(){
-  list.innerHTML="";
-  loadHistory().forEach(h=>{
-    const d=document.createElement("div");
-    d.className="item";
-    d.innerHTML = `
-      <div class="left">${escapeHtml(h.date)} / ${escapeHtml(h.desc)}</div>
-      <div class="status">${escapeHtml(h.status)}</div>
-    `;
-    list.appendChild(d);
-  });
-}
+
 function escapeHtml(str){
   return String(str || "")
     .replaceAll("&","&amp;")
@@ -481,6 +782,31 @@ function escapeHtml(str){
     .replaceAll(">","&gt;")
     .replaceAll('"',"&quot;")
     .replaceAll("'","&#39;");
+}
+
+function renderHistory(){
+  const history = loadHistory();
+  list.innerHTML = "";
+  $("lastState").textContent = history[0] ? `${history[0].date} ${history[0].status}` : "まだありません";
+
+  if (!history.length){
+    list.innerHTML = '<div class="empty">送信するとここに履歴が残ります。</div>';
+    return;
+  }
+
+  history.forEach(h => {
+    const d = document.createElement("div");
+    const ok = h.status === "送信済み";
+    d.className = "historyItem";
+    d.innerHTML = `
+      <div class="historyMain">
+        <div class="historyDesc">${escapeHtml(h.desc)}</div>
+        <div class="historyMeta">${escapeHtml(h.date)}</div>
+      </div>
+      <div class="statusPill ${ok ? "ok" : "ng"}">${escapeHtml(h.status)}</div>
+    `;
+    list.appendChild(d);
+  });
 }
 
 function addHistory(date, desc, status){
@@ -495,12 +821,94 @@ function normalizeAmount(v){
   return Number.isFinite(n) ? n : 0;
 }
 
-$("date").value=today();
-renderHistory();
+function setFieldError(id, message){
+  const input = $(id);
+  input.setAttribute("aria-invalid", message ? "true" : "false");
+  errors[id].textContent = message;
+}
 
-$("clear").onclick=()=>{
+function validateForm(){
+  const date = $("date").value;
+  const amountRaw = $("amount").value;
+  const amount = normalizeAmount(amountRaw);
+  const desc = $("desc").value.trim();
+  let firstInvalid = null;
+
+  setFieldError("amount", "");
+  setFieldError("desc", "");
+  setFieldError("date", "");
+
+  if (!amountRaw || !amount || amount < 1){
+    setFieldError("amount", "1円以上の金額を入力してください。");
+    firstInvalid = firstInvalid || $("amount");
+  }
+  if (!desc){
+    setFieldError("desc", "内容を入力してください。");
+    firstInvalid = firstInvalid || $("desc");
+  }
+  if (!date){
+    setFieldError("date", "日付を選んでください。");
+    firstInvalid = firstInvalid || $("date");
+  }
+
+  return { ok: !firstInvalid, firstInvalid, date, amount, desc };
+}
+
+function savePasscode(){
+  const v = (passInput.value || "").trim();
+  if (!v){
+    passInput.setAttribute("aria-invalid", "true");
+    errors.pass.textContent = "合言葉を入力してください。";
+    return false;
+  }
+  localStorage.setItem(LS_PASS, v);
+  updatePassState();
+  closePassDialog();
+  showToast("ok","合言葉を保存しました");
+  setTimeout(hideToast, 1400);
+  return true;
+}
+
+$("date").value = today();
+formatTodayLabel();
+renderHistory();
+updatePassState();
+
+$("openPass").onclick = openPassDialog;
+$("openPassBottom").onclick = openPassDialog;
+passDlgClose.onclick = closePassDialog;
+passSave.onclick = savePasscode;
+passInput.addEventListener("keydown", e => {
+  if (e.key === "Enter"){
+    e.preventDefault();
+    savePasscode();
+  }
+});
+
+document.querySelectorAll("[data-amount]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const current = normalizeAmount($("amount").value);
+    $("amount").value = String(current + Number(btn.dataset.amount));
+    setFieldError("amount", "");
+    $("amount").focus();
+  });
+});
+
+["amount","desc","date"].forEach(id => {
+  $(id).addEventListener("input", () => setFieldError(id, ""));
+});
+
+$("clear").onclick = () => {
+  if (!loadHistory().length){
+    showToast("ok","履歴はまだありません");
+    setTimeout(hideToast,1200);
+    return;
+  }
+  if (!confirm("この端末の送信履歴を消しますか？")){
+    return;
+  }
   localStorage.removeItem(LS_HISTORY);
-  list.innerHTML="";
+  renderHistory();
   showToast("ok","履歴を消しました");
   setTimeout(hideToast,1200);
 };
@@ -516,16 +924,19 @@ $("form").onsubmit = async (e) => {
     return;
   }
 
-  const date = $("date").value;
-  const amount = normalizeAmount($("amount").value);
-  const desc = $("desc").value.trim();
-
-  if(!date || !amount || !desc){
-    showToast("ng","入力を確認してください");
+  const checked = validateForm();
+  if(!checked.ok){
+    showToast("ng","未入力または誤っている項目があります。");
+    checked.firstInvalid.focus();
     return;
   }
 
-  const payload = { passcode, date, amount, desc };
+  const payload = {
+    passcode,
+    date: checked.date,
+    amount: checked.amount,
+    desc: checked.desc
+  };
 
   setLoading(true);
 
@@ -533,8 +944,6 @@ $("form").onsubmit = async (e) => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
 
-    /* ★重要：JSON送信だとCORSの事前確認(preflight)が起きてiPhoneで落ちやすいので、
-       以前動いていた「form送信(URLSearchParams)」に戻す */
     const res = await fetch(GAS_ENDPOINT, {
       method: "POST",
       body: new URLSearchParams(payload),
@@ -551,13 +960,13 @@ $("form").onsubmit = async (e) => {
 
     if (!data){
       showToast("ng","通信結果を読み取れませんでした");
-      addHistory(date, desc, "送信失敗");
+      addHistory(checked.date, checked.desc, "送信失敗");
       return;
     }
 
     if (data.ok){
       showToast("ok","送信しました");
-      addHistory(date, desc, "送信済み");
+      addHistory(checked.date, checked.desc, "送信済み");
       $("amount").value = "";
       $("desc").value = "";
       $("amount").focus();
@@ -566,22 +975,22 @@ $("form").onsubmit = async (e) => {
 
     if (data.error === "unauthorized"){
       showToast("ng","合言葉が違うかも（翔吾に確認してね）");
-      addHistory(date, desc, "送信失敗");
+      addHistory(checked.date, checked.desc, "送信失敗");
       return;
     }
     if (data.error === "zaim_not_authorized"){
       showToast("ng","初回設定が必要です（翔吾に言ってね）");
-      addHistory(date, desc, "送信失敗");
+      addHistory(checked.date, checked.desc, "送信失敗");
       return;
     }
     if (data.error === "invalid_input" || data.error === "invalid_date_format"){
       showToast("ng","入力内容を確認してください");
-      addHistory(date, desc, "送信失敗");
+      addHistory(checked.date, checked.desc, "送信失敗");
       return;
     }
 
     showToast("ng","送信できませんでした");
-    addHistory(date, desc, "送信失敗");
+    addHistory(checked.date, checked.desc, "送信失敗");
 
   } catch (err){
     const isAbort = String(err && err.name) === "AbortError";
@@ -589,17 +998,15 @@ $("form").onsubmit = async (e) => {
     addHistory($("date").value, $("desc").value.trim() || "-", "送信失敗");
   } finally{
     setLoading(false);
-    setTimeout(hideToast,1600);
+    setTimeout(hideToast,1800);
   }
 };
 
-/* ====== 追加：初回だけ自動で設定画面を出す（改善案1） ====== */
 (function initPasscodePrompt(){
   if (!getPasscode()){
     setTimeout(() => openPassDialog(), 250);
   }
 })();
-/* ====== 追加ここまで ====== */
 </script>
 </body>
 </html>
