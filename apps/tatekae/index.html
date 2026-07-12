@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>立て替え入力</title>
 
-<meta name="theme-color" content="#eef3f0">
+<meta name="theme-color" content="#f3f6f4">
 
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=5">
 <link rel="apple-touch-icon" sizes="167x167" href="./apple-touch-icon-167.png?v=5">
@@ -17,38 +17,36 @@
 
 <style>
 :root{
-  --bg:#eef3f0;
+  --bg:#f3f6f4;
   --paper:#fffdf8;
   --surface:#ffffff;
   --text:#202624;
   --muted:#66736f;
-  --soft:#f7faf8;
-  --line:#d8e2dc;
+  --line:#d9e2dd;
   --accent:#237a63;
   --accent-dark:#155a48;
-  --accent-soft:#dff0ea;
-  --warn:#b45309;
   --good:#16704b;
   --bad:#b42318;
   --bad-soft:#fff1ee;
-  --shadow:0 18px 50px rgba(29,47,41,.12);
+  --soft:#eef6f2;
+  --shadow:0 16px 44px rgba(29,47,41,.11);
 }
 *{ box-sizing:border-box; }
 html{ min-height:100%; background:var(--bg); }
 body{
   min-height:100%;
   margin:0;
-  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
   color:var(--text);
   background:
-    linear-gradient(180deg, rgba(35,122,99,.13), rgba(238,243,240,0) 260px),
+    linear-gradient(180deg, rgba(35,122,99,.12), rgba(243,246,244,0) 250px),
     var(--bg);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
 }
 button,input{ font:inherit; }
 button{ cursor:pointer; }
 button:disabled{ cursor:not-allowed; }
 .app{
-  width:min(100%, 640px);
+  width:min(100%, 600px);
   min-height:100svh;
   margin:0 auto;
   padding:18px 14px calc(28px + env(safe-area-inset-bottom));
@@ -57,7 +55,7 @@ button:disabled{ cursor:not-allowed; }
   display:flex;
   justify-content:space-between;
   align-items:flex-start;
-  gap:14px;
+  gap:16px;
   padding:6px 2px 16px;
 }
 .eyebrow{
@@ -74,54 +72,47 @@ h1{
 }
 .dateBadge{
   flex:0 0 auto;
-  min-width:88px;
-  padding:10px 12px;
-  border:1px solid rgba(35,122,99,.18);
+  min-width:82px;
+  border:1px solid rgba(35,122,99,.16);
   border-radius:8px;
-  background:rgba(255,255,255,.72);
+  background:rgba(255,255,255,.78);
+  padding:10px 12px;
   text-align:center;
 }
 .dateBadge span{
   display:block;
   color:var(--muted);
   font-size:11px;
-  font-weight:700;
+  font-weight:800;
 }
 .dateBadge strong{
   display:block;
   margin-top:2px;
   font-size:14px;
 }
-.statusRow{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
-  margin-bottom:12px;
-}
-.miniPanel{
-  min-height:64px;
-  border:1px solid rgba(35,122,99,.14);
+.toast{
+  display:none;
+  margin:0 0 12px;
+  border:1px solid transparent;
   border-radius:8px;
-  background:rgba(255,255,255,.68);
-  padding:11px 12px;
+  padding:12px 14px;
+  font-size:13px;
+  font-weight:850;
+  line-height:1.45;
 }
-.miniPanel .label{
+.toast.ok{
   display:block;
-  color:var(--muted);
-  font-size:11px;
-  font-weight:800;
+  border-color:#bfe4d4;
+  background:#ecf8f2;
+  color:var(--good);
 }
-.miniPanel .value{
+.toast.ng{
   display:block;
-  margin-top:5px;
-  color:var(--text);
-  font-size:14px;
-  font-weight:900;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
+  border-color:#ffd1c7;
+  background:var(--bad-soft);
+  color:var(--bad);
 }
-.panel{
+.panel,.section{
   border:1px solid var(--line);
   border-radius:8px;
   background:var(--paper);
@@ -131,12 +122,12 @@ h1{
 .panelHead{
   padding:16px 16px 0;
 }
-.panelTitle{
+.panelTitle,.sectionTitle{
   margin:0;
   font-size:16px;
-  font-weight:900;
+  font-weight:950;
 }
-.panelCopy{
+.panelCopy,.sectionSub{
   margin:5px 0 0;
   color:var(--muted);
   font-size:12px;
@@ -147,7 +138,7 @@ h1{
 }
 .fieldGroup{
   display:grid;
-  gap:12px;
+  gap:14px;
 }
 .field{
   display:flex;
@@ -156,7 +147,7 @@ h1{
 }
 .fieldSplit{
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,.86fr);
+  grid-template-columns:minmax(0,1fr) minmax(0,.82fr);
   gap:12px;
 }
 .fieldLabel{
@@ -167,6 +158,22 @@ h1{
   color:var(--text);
   font-size:13px;
   font-weight:900;
+}
+.labelMain{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+}
+.labelIcon{
+  width:24px;
+  height:24px;
+  display:inline-grid;
+  place-items:center;
+  border-radius:999px;
+  background:var(--soft);
+  color:var(--accent-dark);
+  font-size:13px;
+  font-weight:950;
 }
 .hint{
   color:var(--muted);
@@ -195,10 +202,10 @@ input{
   border-radius:8px;
   background:#fff;
   color:var(--text);
+  outline:none;
   padding:14px;
   font-size:16px;
   font-weight:700;
-  outline:none;
   box-shadow:0 1px 0 rgba(32,38,36,.03);
 }
 input.amountInput{
@@ -221,38 +228,28 @@ input[aria-invalid="true"]{
   font-size:12px;
   font-weight:800;
 }
-.quickAmounts{
-  display:grid;
-  grid-template-columns:repeat(3, minmax(0,1fr));
-  gap:8px;
+fieldset{
+  min-width:0;
+  margin:0;
+  padding:0;
+  border:0;
 }
-.quickBtn,.ghostBtn,.dangerBtn{
-  min-height:42px;
-  border:1px solid var(--line);
-  border-radius:8px;
-  background:#fff;
-  color:var(--text);
-  font-size:13px;
-  font-weight:900;
-}
-.quickBtn:active,.ghostBtn:active,.dangerBtn:active,.submitBtn:active{
-  transform:translateY(1px);
-}
+fieldset:disabled{ opacity:.72; }
 .submitArea{
   position:sticky;
-  bottom:0;
   z-index:5;
-  margin:16px -16px -16px;
+  bottom:0;
+  margin:18px -16px -16px;
+  border-top:1px solid rgba(217,226,221,.8);
+  background:rgba(255,253,248,.93);
   padding:12px 16px calc(14px + env(safe-area-inset-bottom));
-  border-top:1px solid rgba(216,226,220,.78);
-  background:rgba(255,253,248,.92);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
 }
 .submitBtn{
   width:100%;
   min-height:58px;
-  border:none;
+  border:0;
   border-radius:8px;
   background:var(--accent);
   color:#fff;
@@ -280,53 +277,24 @@ input[aria-invalid="true"]{
   border-top-color:#fff;
 }
 @keyframes spin{ to{ transform:rotate(360deg); } }
-.toast{
-  display:none;
-  margin:0 0 12px;
-  padding:12px 14px;
-  border:1px solid transparent;
-  border-radius:8px;
-  font-size:13px;
-  font-weight:850;
-  line-height:1.45;
-}
-.toast.ok{
-  display:block;
-  border-color:#bfe4d4;
-  background:#ecf8f2;
-  color:var(--good);
-}
-.toast.ng{
-  display:block;
-  border-color:#ffd1c7;
-  background:var(--bad-soft);
-  color:var(--bad);
-}
 .section{
   margin-top:14px;
-  border:1px solid var(--line);
-  border-radius:8px;
-  background:rgba(255,255,255,.82);
-  overflow:hidden;
+  background:rgba(255,255,255,.86);
+  box-shadow:none;
 }
 .sectionHead{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:10px;
-  padding:13px 14px;
   border-bottom:1px solid var(--line);
+  padding:13px 14px;
 }
 .sectionTitle{
-  margin:0;
+  display:flex;
+  align-items:center;
+  gap:8px;
   font-size:14px;
-  font-weight:950;
-}
-.sectionSub{
-  margin:2px 0 0;
-  color:var(--muted);
-  font-size:11px;
-  font-weight:700;
 }
 .historyList{
   padding:4px 14px 10px;
@@ -336,13 +304,11 @@ input[aria-invalid="true"]{
   grid-template-columns:minmax(0,1fr) auto;
   gap:10px;
   align-items:center;
-  padding:11px 0;
   border-bottom:1px solid #edf1ee;
+  padding:12px 0;
 }
-.historyItem:last-child{ border-bottom:none; }
-.historyMain{
-  min-width:0;
-}
+.historyItem:last-child{ border-bottom:0; }
+.historyMain{ min-width:0; }
 .historyDesc{
   overflow:hidden;
   text-overflow:ellipsis;
@@ -351,10 +317,17 @@ input[aria-invalid="true"]{
   font-weight:900;
 }
 .historyMeta{
-  margin-top:3px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 10px;
+  margin-top:5px;
   color:var(--muted);
   font-size:12px;
-  font-weight:700;
+  font-weight:750;
+}
+.historyAmount{
+  color:var(--accent-dark);
+  font-weight:950;
 }
 .statusPill{
   border-radius:999px;
@@ -378,31 +351,16 @@ input[aria-invalid="true"]{
   font-size:13px;
   font-weight:750;
 }
-.settingsBody{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  padding:14px;
-}
-.settingsText{
-  min-width:0;
-  color:var(--muted);
+.dangerBtn,.smallBtn{
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#fff;
+  min-height:38px;
+  padding:0 12px;
   font-size:12px;
-  line-height:1.45;
+  font-weight:900;
 }
-.dangerBtn{
-  color:var(--bad);
-}
-fieldset{
-  min-width:0;
-  margin:0;
-  padding:0;
-  border:0;
-}
-fieldset:disabled{
-  opacity:.72;
-}
+.dangerBtn{ color:var(--bad); }
 .overlay{
   position:fixed;
   inset:0;
@@ -410,8 +368,8 @@ fieldset:disabled{
   display:none;
   align-items:center;
   justify-content:center;
+  background:rgba(243,246,244,.7);
   padding:20px;
-  background:rgba(238,243,240,.68);
   backdrop-filter:blur(8px);
   -webkit-backdrop-filter:blur(8px);
 }
@@ -443,7 +401,7 @@ fieldset:disabled{
   font-size:12px;
 }
 .passDlg{
-  width:min(520px, calc(100% - 28px));
+  width:min(500px, calc(100% - 28px));
   border:0;
   border-radius:8px;
   padding:0;
@@ -452,7 +410,7 @@ fieldset:disabled{
   box-shadow:0 24px 70px rgba(29,47,41,.24);
 }
 .passDlg::backdrop{
-  background:rgba(238,243,240,.72);
+  background:rgba(243,246,244,.72);
   backdrop-filter:blur(8px);
   -webkit-backdrop-filter:blur(8px);
 }
@@ -468,8 +426,8 @@ fieldset:disabled{
   justify-content:space-between;
   align-items:flex-start;
   gap:12px;
-  padding:16px;
   border-bottom:1px solid var(--line);
+  padding:16px;
 }
 .dialogTitle{
   margin:0;
@@ -482,12 +440,9 @@ fieldset:disabled{
   font-size:12px;
   line-height:1.45;
 }
-.dialogBody{
-  padding:16px;
-}
+.dialogBody{ padding:16px; }
 .dialogActions{
   display:grid;
-  grid-template-columns:1fr;
   gap:10px;
   margin-top:12px;
 }
@@ -500,33 +455,12 @@ fieldset:disabled{
   font-size:16px;
   font-weight:950;
 }
-.smallBtn{
-  min-height:38px;
-  border:1px solid var(--line);
-  border-radius:8px;
-  background:#fff;
-  color:var(--muted);
-  font-size:12px;
-  font-weight:900;
-}
-.srOnly{
-  position:absolute;
-  width:1px;
-  height:1px;
-  padding:0;
-  margin:-1px;
-  overflow:hidden;
-  clip:rect(0,0,0,0);
-  white-space:nowrap;
-  border:0;
-}
 @media (max-width:460px){
   .app{ padding-inline:12px; }
   h1{ font-size:25px; }
-  .statusRow{ grid-template-columns:1fr; }
-  .fieldSplit{ grid-template-columns:1fr; }
   .topbar{ align-items:stretch; }
-  .dateBadge{ min-width:82px; }
+  .fieldSplit{ grid-template-columns:1fr; }
+  .dateBadge{ min-width:80px; }
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{
@@ -561,23 +495,12 @@ fieldset:disabled{
     </div>
   </header>
 
-  <section class="statusRow" aria-label="入力状態">
-    <div class="miniPanel">
-      <span class="label">合言葉</span>
-      <span class="value" id="passState">未設定</span>
-    </div>
-    <div class="miniPanel">
-      <span class="label">最近の送信</span>
-      <span class="value" id="lastState">まだありません</span>
-    </div>
-  </section>
-
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <section class="panel" aria-labelledby="formTitle">
     <div class="panelHead">
-      <h2 id="formTitle" class="panelTitle">入力して送信</h2>
-      <p class="panelCopy">金額と内容だけ先に入れればOK。日付は今日が自動で入ります。</p>
+      <h2 id="formTitle" class="panelTitle">入力する</h2>
+      <p class="panelCopy">金額と内容を入れて送信してください。日付は今日が入っています。</p>
     </div>
 
     <form id="form" class="form" novalidate>
@@ -585,7 +508,7 @@ fieldset:disabled{
         <div class="fieldGroup">
           <div class="field">
             <label class="fieldLabel" for="amount">
-              <span>金額</span>
+              <span class="labelMain"><span class="labelIcon" aria-hidden="true">¥</span>金額</span>
               <span class="hint">1円以上</span>
             </label>
             <div class="inputWrap">
@@ -595,15 +518,9 @@ fieldset:disabled{
             <div id="amountError" class="fieldError" aria-live="polite"></div>
           </div>
 
-          <div class="quickAmounts" aria-label="金額のショートカット">
-            <button class="quickBtn" type="button" data-amount="500">+500</button>
-            <button class="quickBtn" type="button" data-amount="1000">+1,000</button>
-            <button class="quickBtn" type="button" data-amount="2000">+2,000</button>
-          </div>
-
           <div class="field">
             <label class="fieldLabel" for="desc">
-              <span>内容</span>
+              <span class="labelMain"><span class="labelIcon" aria-hidden="true">メ</span>内容</span>
               <span class="hint">例: ランチ</span>
             </label>
             <input id="desc" type="text" placeholder="ランチ" autocomplete="off" required aria-describedby="descError">
@@ -613,16 +530,10 @@ fieldset:disabled{
           <div class="fieldSplit">
             <div class="field">
               <label class="fieldLabel" for="date">
-                <span>日付</span>
+                <span class="labelMain"><span class="labelIcon" aria-hidden="true">日</span>日付</span>
               </label>
               <input id="date" type="date" required aria-describedby="dateError">
               <div id="dateError" class="fieldError" aria-live="polite"></div>
-            </div>
-
-            <div class="field">
-              <span class="fieldLabel">設定</span>
-              <button id="openPass" type="button" class="ghostBtn">合言葉を変更</button>
-              <div class="fieldError" aria-hidden="true"></div>
             </div>
           </div>
         </div>
@@ -640,33 +551,20 @@ fieldset:disabled{
   <section class="section" aria-labelledby="historyTitle">
     <div class="sectionHead">
       <div>
-        <h2 id="historyTitle" class="sectionTitle">この端末の履歴</h2>
+        <h2 id="historyTitle" class="sectionTitle"><span class="labelIcon" aria-hidden="true">履</span>この端末の履歴</h2>
         <p class="sectionSub">直近10件だけ保存します</p>
       </div>
       <button id="clear" type="button" class="dangerBtn">履歴を消す</button>
     </div>
     <div id="list" class="historyList"></div>
   </section>
-
-  <section class="section" aria-labelledby="settingsTitle">
-    <div class="sectionHead">
-      <div>
-        <h2 id="settingsTitle" class="sectionTitle">合言葉</h2>
-        <p class="sectionSub">この端末だけに保存されます</p>
-      </div>
-    </div>
-    <div class="settingsBody">
-      <div class="settingsText" id="passHelp">未設定の場合は送信前に設定画面が開きます。</div>
-      <button id="openPassBottom" type="button" class="ghostBtn">設定する</button>
-    </div>
-  </section>
 </main>
 
 <dialog id="passDlg" class="passDlg" aria-labelledby="passTitle" hidden>
   <div class="dialogHead">
     <div>
-      <h2 id="passTitle" class="dialogTitle">合言葉の設定</h2>
-      <p class="dialogSub">最初に1回だけ保存します。変更したいときはいつでも開けます。</p>
+      <h2 id="passTitle" class="dialogTitle">最初の設定</h2>
+      <p class="dialogSub">この端末で送信できるように、合言葉を保存します。</p>
     </div>
     <button id="passDlgClose" type="button" class="smallBtn">閉じる</button>
   </div>
@@ -697,6 +595,7 @@ const passDlg = $("passDlg");
 const passInput = $("passInput");
 const passSave = $("passSave");
 const passDlgClose = $("passDlgClose");
+const yen = new Intl.NumberFormat("ja-JP", { style:"currency", currency:"JPY", maximumFractionDigits:0 });
 const errors = {
   amount: $("amountError"),
   desc: $("descError"),
@@ -706,13 +605,6 @@ const errors = {
 
 function getPasscode(){
   return (localStorage.getItem(LS_PASS) || "").trim();
-}
-
-function updatePassState(){
-  const ready = Boolean(getPasscode());
-  $("passState").textContent = ready ? "設定済み" : "未設定";
-  $("passHelp").textContent = ready ? "合言葉はこの端末に保存されています。" : "未設定の場合は送信前に設定画面が開きます。";
-  $("openPassBottom").textContent = ready ? "変更する" : "設定する";
 }
 
 function openPassDialog(){
@@ -784,10 +676,14 @@ function escapeHtml(str){
     .replaceAll("'","&#39;");
 }
 
+function formatAmount(amount){
+  const n = Number(amount);
+  return Number.isFinite(n) && n > 0 ? yen.format(n) : "金額未記録";
+}
+
 function renderHistory(){
   const history = loadHistory();
   list.innerHTML = "";
-  $("lastState").textContent = history[0] ? `${history[0].date} ${history[0].status}` : "まだありません";
 
   if (!history.length){
     list.innerHTML = '<div class="empty">送信するとここに履歴が残ります。</div>';
@@ -801,7 +697,10 @@ function renderHistory(){
     d.innerHTML = `
       <div class="historyMain">
         <div class="historyDesc">${escapeHtml(h.desc)}</div>
-        <div class="historyMeta">${escapeHtml(h.date)}</div>
+        <div class="historyMeta">
+          <span class="historyAmount">${escapeHtml(formatAmount(h.amount))}</span>
+          <span>${escapeHtml(h.date)}</span>
+        </div>
       </div>
       <div class="statusPill ${ok ? "ok" : "ng"}">${escapeHtml(h.status)}</div>
     `;
@@ -809,9 +708,9 @@ function renderHistory(){
   });
 }
 
-function addHistory(date, desc, status){
+function addHistory(date, amount, desc, status){
   const h = loadHistory();
-  h.unshift({ date, desc, status });
+  h.unshift({ date, amount, desc, status });
   saveHistory(h);
   renderHistory();
 }
@@ -862,9 +761,8 @@ function savePasscode(){
     return false;
   }
   localStorage.setItem(LS_PASS, v);
-  updatePassState();
   closePassDialog();
-  showToast("ok","合言葉を保存しました");
+  showToast("ok","設定を保存しました");
   setTimeout(hideToast, 1400);
   return true;
 }
@@ -872,10 +770,7 @@ function savePasscode(){
 $("date").value = today();
 formatTodayLabel();
 renderHistory();
-updatePassState();
 
-$("openPass").onclick = openPassDialog;
-$("openPassBottom").onclick = openPassDialog;
 passDlgClose.onclick = closePassDialog;
 passSave.onclick = savePasscode;
 passInput.addEventListener("keydown", e => {
@@ -883,15 +778,6 @@ passInput.addEventListener("keydown", e => {
     e.preventDefault();
     savePasscode();
   }
-});
-
-document.querySelectorAll("[data-amount]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const current = normalizeAmount($("amount").value);
-    $("amount").value = String(current + Number(btn.dataset.amount));
-    setFieldError("amount", "");
-    $("amount").focus();
-  });
 });
 
 ["amount","desc","date"].forEach(id => {
@@ -919,7 +805,7 @@ $("form").onsubmit = async (e) => {
 
   const passcode = getPasscode();
   if (!passcode){
-    showToast("ng","合言葉が未設定です（翔吾に設定してもらってね）");
+    showToast("ng","最初の設定が必要です");
     openPassDialog();
     return;
   }
@@ -960,13 +846,13 @@ $("form").onsubmit = async (e) => {
 
     if (!data){
       showToast("ng","通信結果を読み取れませんでした");
-      addHistory(checked.date, checked.desc, "送信失敗");
+      addHistory(checked.date, checked.amount, checked.desc, "送信失敗");
       return;
     }
 
     if (data.ok){
       showToast("ok","送信しました");
-      addHistory(checked.date, checked.desc, "送信済み");
+      addHistory(checked.date, checked.amount, checked.desc, "送信済み");
       $("amount").value = "";
       $("desc").value = "";
       $("amount").focus();
@@ -975,27 +861,27 @@ $("form").onsubmit = async (e) => {
 
     if (data.error === "unauthorized"){
       showToast("ng","合言葉が違うかも（翔吾に確認してね）");
-      addHistory(checked.date, checked.desc, "送信失敗");
+      addHistory(checked.date, checked.amount, checked.desc, "送信失敗");
       return;
     }
     if (data.error === "zaim_not_authorized"){
       showToast("ng","初回設定が必要です（翔吾に言ってね）");
-      addHistory(checked.date, checked.desc, "送信失敗");
+      addHistory(checked.date, checked.amount, checked.desc, "送信失敗");
       return;
     }
     if (data.error === "invalid_input" || data.error === "invalid_date_format"){
       showToast("ng","入力内容を確認してください");
-      addHistory(checked.date, checked.desc, "送信失敗");
+      addHistory(checked.date, checked.amount, checked.desc, "送信失敗");
       return;
     }
 
     showToast("ng","送信できませんでした");
-    addHistory(checked.date, checked.desc, "送信失敗");
+    addHistory(checked.date, checked.amount, checked.desc, "送信失敗");
 
   } catch (err){
     const isAbort = String(err && err.name) === "AbortError";
     showToast("ng", isAbort ? "通信が混み合ってるかも（もう一度）" : "通信できませんでした");
-    addHistory($("date").value, $("desc").value.trim() || "-", "送信失敗");
+    addHistory($("date").value, normalizeAmount($("amount").value), $("desc").value.trim() || "-", "送信失敗");
   } finally{
     setLoading(false);
     setTimeout(hideToast,1800);
